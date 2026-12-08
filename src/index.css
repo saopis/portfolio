@@ -14,6 +14,8 @@
   --font-display: 'IBM Plex Sans Thai', 'Sarabun', sans-serif;
   --font-body: 'Sarabun', 'IBM Plex Sans Thai', sans-serif;
   --slide-max: 920px;
+  --content-max: 1120px;
+  --nav-height: 3.5rem;
   --radius: 8px;
   color: var(--ink);
   background: var(--paper);
@@ -32,7 +34,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 0.75rem;
+  scroll-padding-top: calc(var(--nav-height) + 1.35rem);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -122,14 +124,13 @@ ol {
   .reveal-2,
   .reveal-3,
   .reveal-4,
-  .slide-body,
+  .section-body,
   .competency-tile,
   .profile-block,
   .skill-group,
   .flow-track li,
   .project-narrative > div,
-  .infra-points article,
-  .slide-reveal-head > * {
+  .infra-points article {
     opacity: 1 !important;
     transform: none !important;
   }

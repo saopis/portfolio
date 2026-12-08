@@ -8,11 +8,13 @@ type InfraSlideProps = {
 export function InfraSlide({ page }: InfraSlideProps) {
   return (
     <SlideShell id={page.id} page={page.page} category={page.category} tone="navy">
-      <p className="eyebrow">IT Infrastructure</p>
-      <h2 id={`${page.id}-title`} className="section-title project-title">
-        {page.title}
-      </h2>
-      <p className="section-lead">{page.titleTh}</p>
+      <header className="section-heading">
+        <p className="eyebrow">IT Infrastructure</p>
+        <h2 id={`${page.id}-title`} className="section-title project-title">
+          {page.title}
+        </h2>
+        <p className="section-lead">{page.titleTh}</p>
+      </header>
       <p className="infra-summary">{page.summary}</p>
 
       <div className="infra-points">

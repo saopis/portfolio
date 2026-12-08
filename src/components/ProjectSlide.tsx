@@ -12,13 +12,20 @@ export function ProjectSlide({ project, featured = false }: ProjectSlideProps) {
       id={project.id}
       page={project.page}
       category={project.category}
-      className={featured ? 'featured-project' : undefined}
+      tone={featured ? 'mist' : 'light'}
+      className={featured ? 'featured-project' : 'project-section'}
     >
-      {featured ? <p className="eyebrow featured-label">Featured System</p> : <p className="eyebrow">Software Development</p>}
-      <h2 id={`${project.id}-title`} className="section-title project-title">
-        {project.title}
-      </h2>
-      <p className="section-lead">{project.titleTh}</p>
+      <header className="section-heading project-heading">
+        {featured ? (
+          <p className="eyebrow featured-label">Featured System</p>
+        ) : (
+          <p className="eyebrow">Software Development</p>
+        )}
+        <h2 id={`${project.id}-title`} className="section-title project-title">
+          {project.title}
+        </h2>
+        <p className="section-lead">{project.titleTh}</p>
+      </header>
 
       <ol className="flow-track" aria-label="ขั้นตอนของระบบ">
         {project.flow.map((step, index) => (

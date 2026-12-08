@@ -1,10 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
+import { usePrefersReducedMotion } from './usePrefersReducedMotion'
 
-export function useInView<T extends HTMLElement>(threshold = 0.28) {
+export function useInView<T extends HTMLElement>(threshold = 0.22) {
   const ref = useRef<T | null>(null)
+  const reducedMotion = usePrefersReducedMotion()
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
+    if (reducedMotion) return
+
     const node = ref.current
     if (!node) return
 
@@ -15,12 +19,15 @@ export function useInView<T extends HTMLElement>(threshold = 0.28) {
           observer.unobserve(entry.target)
         }
       },
-      { threshold },
+      {
+        threshold,
+        rootMargin: '0px 0px -10% 0px',
+      },
     )
 
     observer.observe(node)
     return () => observer.disconnect()
-  }, [threshold])
+  }, [threshold, reducedMotion])
 
-  return { ref, visible }
+  return { ref, visible: reducedMotion || visible }
 }

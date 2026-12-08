@@ -14,6 +14,8 @@
   --font-display: 'IBM Plex Sans Thai', 'Sarabun', sans-serif;
   --font-body: 'Sarabun', 'IBM Plex Sans Thai', sans-serif;
   --slide-max: 920px;
+  --content-max: 1120px;
+  --nav-height: 3.5rem;
   --radius: 8px;
   color: var(--ink);
   background: var(--paper);
@@ -32,6 +34,13 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-height) + 1.35rem);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
@@ -42,6 +51,7 @@ body {
     radial-gradient(circle at 88% 0%, rgba(16, 38, 60, 0.08), transparent 30%),
     linear-gradient(180deg, #eef4f6 0%, var(--paper) 18%, #e9f1f3 100%);
   color: var(--ink);
+  overscroll-behavior-y: contain;
 }
 
 #root {
@@ -107,5 +117,30 @@ ol {
   *::after {
     animation: none !important;
     transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal-1,
+  .reveal-2,
+  .reveal-3,
+  .reveal-4,
+  .section-body,
+  .competency-tile,
+  .profile-block,
+  .skill-group,
+  .flow-track li,
+  .project-narrative > div,
+  .infra-points article {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .scroll-progress-bar {
+    transition: none !important;
+  }
+
+  .cover-parallax,
+  .cover-parallax-art {
+    transform: none !important;
   }
 }

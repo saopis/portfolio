@@ -4,14 +4,16 @@ import { SlideShell } from './SlideShell'
 
 export function Competencies() {
   return (
-    <SlideShell id="competencies" page="03" category="INTRODUCTION">
-      <p className="eyebrow">Core Competencies</p>
-      <h2 id="competencies-title" className="section-title">
-        สมรรถนะหลัก
-      </h2>
-      <p className="section-lead">
-        สี่แกนงานที่รองรับการเปลี่ยนผ่านระบบโรงพยาบาลสู่ดิจิทัลอย่างน่าเชื่อถือ
-      </p>
+    <SlideShell id="competencies" page="03" category="INTRODUCTION" tone="mist">
+      <header className="section-heading">
+        <p className="eyebrow">Core Competencies</p>
+        <h2 id="competencies-title" className="section-title">
+          สมรรถนะหลัก
+        </h2>
+        <p className="section-lead">
+          สี่แกนงานที่รองรับการเปลี่ยนผ่านระบบโรงพยาบาลสู่ดิจิทัลอย่างน่าเชื่อถือ
+        </p>
+      </header>
 
       <div className="competency-grid">
         {competencies.map((item, index) => (

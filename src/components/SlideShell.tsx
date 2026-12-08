@@ -4,16 +4,15 @@ import { useInView } from '../hooks/useInView'
 
 type SlideShellProps = {
   id: string
-  page: string
+  page?: string
   category: SectionCategory
   children: ReactNode
-  tone?: 'light' | 'navy'
+  tone?: 'light' | 'mist' | 'navy'
   className?: string
 }
 
 export function SlideShell({
   id,
-  page,
   category,
   children,
   tone = 'light',
@@ -25,15 +24,12 @@ export function SlideShell({
     <section
       id={id}
       ref={ref}
-      className={`slide tone-${tone} ${visible ? 'is-visible' : ''} ${className}`.trim()}
+      className={`site-section tone-${tone} ${visible ? 'is-visible' : ''} ${className}`.trim()}
       aria-labelledby={`${id}-title`}
+      data-category={category}
     >
-      <div className="slide-frame">
-        <div className="slide-body">{children}</div>
-        <footer className="slide-footer">
-          <span className="slide-category">{category}</span>
-          <span className="slide-page">{page}</span>
-        </footer>
+      <div className="section-inner">
+        <div className="section-body">{children}</div>
       </div>
     </section>
   )

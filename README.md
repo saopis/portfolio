@@ -25,4 +25,4 @@ npm run preview
 
 ## Portrait photo
 
-Place a formal headshot at `public/portrait.jpg` and update `src/components/Cover.tsx` to use it. Until then the cover shows a labeled placeholder.
+Place a formal headshot at `public/portrait.png` (transparent background recommended). A JPEG fallback can live at `public/portrait.jpg`.

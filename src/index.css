@@ -14,7 +14,7 @@
   --font-display: 'IBM Plex Sans Thai', 'Sarabun', sans-serif;
   --font-body: 'Sarabun', 'IBM Plex Sans Thai', sans-serif;
   --slide-max: 920px;
-  --radius: 4px;
+  --radius: 8px;
   color: var(--ink);
   background: var(--paper);
   font-family: var(--font-body);

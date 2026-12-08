@@ -1,14 +1,24 @@
+import { useRef } from 'react'
 import { profile } from '../data/content'
+import { useCoverParallax } from '../hooks/useCoverParallax'
 import { CoverArt } from './CoverArt'
 import { Icon } from './Icons'
 import { PortraitShowcase } from './PortraitShowcase'
 
 export function Cover() {
+  const coverRef = useRef<HTMLElement | null>(null)
+  const atmosphereRef = useRef<HTMLDivElement | null>(null)
+  const artRef = useRef<HTMLDivElement | null>(null)
+
+  useCoverParallax(coverRef, atmosphereRef, artRef)
+
   return (
-    <section id="cover" className="cover" aria-labelledby="cover-brand">
-      <div className="cover-atmosphere" aria-hidden="true" />
+    <section id="cover" ref={coverRef} className="cover" aria-labelledby="cover-brand">
+      <div ref={atmosphereRef} className="cover-atmosphere cover-parallax" aria-hidden="true" />
       <div className="cover-grid" aria-hidden="true" />
-      <CoverArt />
+      <div ref={artRef} className="cover-parallax-art">
+        <CoverArt />
+      </div>
 
       <div className="cover-inner">
         <header className="cover-top">

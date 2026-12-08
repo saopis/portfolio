@@ -1,3 +1,26 @@
+/* ——— Scroll progress ——— */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 80;
+  pointer-events: none;
+  background: rgba(16, 38, 60, 0.12);
+}
+
+.scroll-progress-bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--teal-soft) 0%, var(--teal) 55%, var(--navy-soft) 100%);
+  transition: transform 120ms linear;
+  will-change: transform;
+}
+
 /* ——— Cover ——— */
 .cover {
   position: relative;
@@ -10,6 +33,18 @@
     linear-gradient(155deg, var(--navy-deep) 0%, var(--navy) 42%, #14334d 72%, #0d2438 100%);
   display: flex;
   align-items: stretch;
+}
+
+.cover-parallax-art {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform;
+}
+
+.cover-parallax {
+  will-change: transform;
 }
 
 .cover-art {
@@ -469,12 +504,12 @@
 .reveal-3,
 .reveal-4 {
   opacity: 0;
-  transform: translateY(18px);
-  animation: rise-in 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transform: translateY(20px);
+  animation: rise-in 760ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.reveal-1 { animation-delay: 80ms; }
-.reveal-2 { animation-delay: 180ms; }
+.reveal-1 { animation-delay: 70ms; }
+.reveal-2 { animation-delay: 170ms; }
 .reveal-3 { animation-delay: 280ms; }
 .reveal-4 { animation-delay: 420ms; }
 
@@ -576,14 +611,64 @@
   flex-direction: column;
   gap: 0.85rem;
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 650ms ease, transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(28px);
+  transition:
+    opacity 720ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .slide.is-visible .slide-body {
   opacity: 1;
   transform: translateY(0);
 }
+
+/* Staggered presence inside sections */
+.profile-block,
+.skill-group,
+.flow-track li,
+.project-narrative > div,
+.infra-points article {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 560ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--stagger, 0ms);
+}
+
+.slide.is-visible .profile-block,
+.slide.is-visible .skill-group,
+.slide.is-visible .flow-track li,
+.slide.is-visible .project-narrative > div,
+.slide.is-visible .infra-points article {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.profile-layout .profile-block:nth-child(1) { --stagger: 90ms; }
+.profile-layout .profile-block:nth-child(2) { --stagger: 160ms; }
+.profile-layout .profile-block:nth-child(3) { --stagger: 230ms; }
+.profile-layout .profile-block:nth-child(4) { --stagger: 300ms; }
+
+.skills-grid .skill-group:nth-child(1) { --stagger: 100ms; }
+.skills-grid .skill-group:nth-child(2) { --stagger: 170ms; }
+.skills-grid .skill-group:nth-child(3) { --stagger: 240ms; }
+.skills-grid .skill-group:nth-child(4) { --stagger: 310ms; }
+.skills-grid .skill-group:nth-child(5) { --stagger: 380ms; }
+
+.flow-track li:nth-child(1) { --stagger: 110ms; }
+.flow-track li:nth-child(2) { --stagger: 180ms; }
+.flow-track li:nth-child(3) { --stagger: 250ms; }
+.flow-track li:nth-child(4) { --stagger: 320ms; }
+
+.project-narrative > div:nth-child(1) { --stagger: 180ms; }
+.project-narrative > div:nth-child(2) { --stagger: 260ms; }
+.project-narrative > div:nth-child(3) { --stagger: 340ms; }
+
+.infra-points article:nth-child(1) { --stagger: 120ms; }
+.infra-points article:nth-child(2) { --stagger: 200ms; }
+.infra-points article:nth-child(3) { --stagger: 280ms; }
+.infra-points article:nth-child(4) { --stagger: 360ms; }
 
 .slide-footer {
   display: flex;
@@ -724,14 +809,16 @@
   border-top: 2px solid var(--teal);
   background: linear-gradient(180deg, rgba(232, 244, 246, 0.65), transparent 55%);
   opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 500ms ease, transform 500ms ease;
+  transform: translateY(18px) scale(0.985);
+  transition:
+    opacity 580ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 580ms cubic-bezier(0.22, 1, 0.36, 1);
   transition-delay: var(--delay, 0ms);
 }
 
 .slide.is-visible .competency-tile {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
 }
 
 .competency-icon {
@@ -975,7 +1062,19 @@
   }
 
   .cover-scroll,
-  .skip-link {
+  .skip-link,
+  .scroll-progress {
     display: none;
+  }
+
+  .slide-body,
+  .competency-tile,
+  .profile-block,
+  .skill-group,
+  .flow-track li,
+  .project-narrative > div,
+  .infra-points article {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

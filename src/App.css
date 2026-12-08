@@ -230,8 +230,14 @@
   position: relative;
   isolation: isolate;
   min-height: clamp(340px, 50vh, 500px);
-  padding: clamp(0.75rem, 2vw, 1.15rem);
-  border-radius: clamp(1.35rem, 3vw, 1.85rem);
+  padding:
+    clamp(1.25rem, 2.6vw, 1.7rem)
+    clamp(0.85rem, 2.1vw, 1.25rem)
+    clamp(0.8rem, 2vw, 1.15rem);
+  /* Soft architectural niche: tombstone arch crown + squircle base */
+  border-radius:
+    54% 46% clamp(1.75rem, 3.6vw, 2.25rem) clamp(2.05rem, 4.1vw, 2.6rem) /
+    27% 23% clamp(1.9rem, 3.8vw, 2.35rem) clamp(1.7rem, 3.3vw, 2.1rem);
   border: 1px solid rgba(255, 255, 255, 0.28);
   background:
     linear-gradient(155deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 42%, rgba(94, 184, 196, 0.08) 100%);
@@ -287,8 +293,8 @@
 .portrait-sparkle {
   position: absolute;
   z-index: 2;
-  top: 14%;
-  left: 11%;
+  top: 18%;
+  left: 16%;
   width: 2.35rem;
   height: 2.35rem;
   display: grid;
@@ -320,8 +326,8 @@
 }
 
 .portrait-chip-exp {
-  top: -0.35rem;
-  right: -0.35rem;
+  top: 1.55rem;
+  right: -0.55rem;
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
@@ -362,8 +368,8 @@
 }
 
 .portrait-chip-stats {
-  left: -0.25rem;
-  bottom: 0.85rem;
+  left: -0.15rem;
+  bottom: 1.05rem;
   width: min(72%, 210px);
   padding: 0.8rem 0.85rem 0.75rem;
 }
@@ -912,13 +918,13 @@
   }
 
   .portrait-chip-exp {
-    top: 0.35rem;
-    right: 0.35rem;
+    top: 0.75rem;
+    right: 0.15rem;
   }
 
   .portrait-chip-stats {
-    left: 0.5rem;
-    bottom: 0.65rem;
+    left: 0.55rem;
+    bottom: 0.85rem;
     width: min(78%, 200px);
   }
 

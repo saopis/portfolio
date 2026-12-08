@@ -25,6 +25,8 @@
 .cover-stage {
   --cover-p: 0;
   position: relative;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 .cover {
@@ -718,6 +720,7 @@
 .site-section {
   position: relative;
   padding: clamp(3.5rem, 8vw, 5.75rem) 0;
+  overflow-x: clip;
 }
 
 .site-section.tone-light {
@@ -1536,6 +1539,10 @@
     grid-template-columns: 1fr;
   }
 
+  .cover-parallax-art {
+    transform: translate3d(0, calc(var(--cover-p) * 9%), 0);
+  }
+
   .cover-art-portrait-accent {
     right: 0;
     width: min(68vw, 320px);
@@ -1551,15 +1558,39 @@
     width: min(100%, 340px);
   }
 
+  .portrait-showcase {
+    overflow: hidden;
+  }
+
   .portrait-chip-exp {
     top: 0.35rem;
     right: 0.35rem;
+    max-width: calc(100% - 0.75rem);
   }
 
   .portrait-chip-stats {
     left: 0.5rem;
+    right: 0.5rem;
     bottom: 0.65rem;
-    width: min(92%, 250px);
+    width: auto;
+    max-width: none;
+  }
+
+  .section-parallax {
+    right: 0;
+    left: auto;
+    width: min(72vw, 280px);
+    opacity: 0.75;
+  }
+
+  .site-main > section:nth-of-type(even) .section-parallax {
+    left: 0;
+    right: auto;
+  }
+
+  .systems-band-glow {
+    right: 0;
+    width: min(72vw, 280px);
   }
 
   .site-nav-inner {

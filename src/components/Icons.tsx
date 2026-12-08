@@ -1,5 +1,13 @@
 type IconProps = {
-  name: 'code' | 'network' | 'database' | 'shield' | 'chevron' | 'phone' | 'cross'
+  name:
+    | 'code'
+    | 'network'
+    | 'database'
+    | 'shield'
+    | 'chevron'
+    | 'phone'
+    | 'cross'
+    | 'sparkle'
   className?: string
 }
 
@@ -64,6 +72,13 @@ export function Icon({ name, className = '' }: IconProps) {
       return (
         <svg {...common}>
           <path d="M12 6v12M6 12h12" />
+        </svg>
+      )
+    case 'sparkle':
+      return (
+        <svg {...common}>
+          <path d="m12 3 1.2 3.6L17 8l-3.8 1.2L12 13l-1.2-3.8L7 8l3.8-1.4L12 3Z" />
+          <path d="M5 5.5 6 8l2.5.8L6 9.5 5 12l-1-2.5L1.5 8.8 4 8l1-2.5Z" opacity="0.75" />
         </svg>
       )
   }

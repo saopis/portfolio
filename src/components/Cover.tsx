@@ -1,6 +1,7 @@
 import { profile } from '../data/content'
 import { CoverArt } from './CoverArt'
 import { Icon } from './Icons'
+import { PortraitShowcase } from './PortraitShowcase'
 
 export function Cover() {
   return (
@@ -39,19 +40,7 @@ export function Cover() {
           </div>
 
           <figure className="cover-portrait reveal-3">
-            <div className="portrait-stage">
-              <div className="portrait-glow portrait-glow-a" aria-hidden="true" />
-              <div className="portrait-glow portrait-glow-b" aria-hidden="true" />
-              <img
-                className="portrait-photo"
-                src="/portrait.png"
-                alt={`รูปถ่ายทางการ ${profile.nameTh}`}
-                width={682}
-                height={1024}
-                loading="eager"
-                decoding="async"
-              />
-            </div>
+            <PortraitShowcase />
           </figure>
         </div>
 

@@ -62,6 +62,18 @@ export const profile = {
   interest: 'สนใจนำ AI มาประยุกต์ใช้กับระบบโรงพยาบาล เพื่อยกระดับประสิทธิภาพและความน่าเชื่อถือของบริการดิจิทัล',
 }
 
+export const coverPortraitHighlights = {
+  experience: {
+    value: '6+',
+    label: 'ปีประสบการณ์ IT โรงพยาบาล',
+  },
+  systems: {
+    title: 'ผลงานระบบสารสนเทศ',
+    value: '6 ระบบ',
+    note: 'พัฒนาและดูแลให้ใช้งานจริง',
+  },
+}
+
 export const competencies: Competency[] = [
   {
     id: 'software',

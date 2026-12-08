@@ -1,0 +1,48 @@
+import type { ProjectPage } from '../data/content'
+import { SlideShell } from './SlideShell'
+
+type ProjectSlideProps = {
+  project: ProjectPage
+  featured?: boolean
+}
+
+export function ProjectSlide({ project, featured = false }: ProjectSlideProps) {
+  return (
+    <SlideShell
+      id={project.id}
+      page={project.page}
+      category={project.category}
+      className={featured ? 'featured-project' : undefined}
+    >
+      {featured ? <p className="eyebrow featured-label">Featured System</p> : <p className="eyebrow">Software Development</p>}
+      <h2 id={`${project.id}-title`} className="section-title project-title">
+        {project.title}
+      </h2>
+      <p className="section-lead">{project.titleTh}</p>
+
+      <ol className="flow-track" aria-label="ขั้นตอนของระบบ">
+        {project.flow.map((step, index) => (
+          <li key={step}>
+            <span className="flow-index">{String(index + 1).padStart(2, '0')}</span>
+            <span>{step}</span>
+          </li>
+        ))}
+      </ol>
+
+      <div className="project-narrative">
+        <div>
+          <h3>ปัญหา</h3>
+          <p>{project.problem}</p>
+        </div>
+        <div>
+          <h3>แนวทาง</h3>
+          <p>{project.approach}</p>
+        </div>
+        <div>
+          <h3>ผลลัพธ์</h3>
+          <p>{project.outcome}</p>
+        </div>
+      </div>
+    </SlideShell>
+  )
+}

@@ -37,14 +37,15 @@ export function Cover() {
           </div>
 
           <figure className="cover-portrait reveal-3">
-            <div className="portrait-frame portrait-placeholder">
-              <div className="portrait-initials" aria-hidden="true">
-                MS
-              </div>
-              <figcaption>
-                วางรูปถ่ายทางการที่นี่
-                <span>Formal portrait placeholder</span>
-              </figcaption>
+            <div className="portrait-frame">
+              <img
+                src="/portrait.jpg"
+                alt={`รูปถ่ายทางการ ${profile.nameTh}`}
+                width={682}
+                height={1024}
+                loading="eager"
+                decoding="async"
+              />
             </div>
           </figure>
         </div>

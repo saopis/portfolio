@@ -1,4 +1,9 @@
 import { useEffect, type RefObject } from 'react'
+import {
+  createParallaxScroller,
+  isParallaxSettled,
+  lerpToward,
+} from './parallaxMotion'
 import { usePrefersReducedMotion } from './usePrefersReducedMotion'
 
 /** Drives --cover-p (0–1) while the hero stage is scrolling, so CSS layers can move at different speeds. */
@@ -12,24 +17,39 @@ export function useCoverParallax(stageRef: RefObject<HTMLElement | null>) {
       return
     }
 
-    let frame = 0
+    let current = 0
+    let target = 0
 
-    const update = () => {
+    const measureTarget = () => {
       const distance = Math.max(stage.offsetHeight - window.innerHeight, 1)
-      const ratio = Math.min(1, Math.max(0, -stage.getBoundingClientRect().top / distance))
-      stage.style.setProperty('--cover-p', ratio.toFixed(4))
+      target = Math.min(1, Math.max(0, -stage.getBoundingClientRect().top / distance))
     }
+
+    const apply = () => {
+      stage.style.setProperty('--cover-p', current.toFixed(4))
+    }
+
+    const scroller = createParallaxScroller(() => {
+      current = lerpToward(current, target)
+      if (isParallaxSettled(current, target)) {
+        current = target
+      }
+      apply()
+      return !isParallaxSettled(current, target)
+    })
 
     const onScroll = () => {
-      cancelAnimationFrame(frame)
-      frame = requestAnimationFrame(update)
+      measureTarget()
+      scroller.kick()
     }
 
-    update()
+    measureTarget()
+    current = target
+    apply()
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onScroll, { passive: true })
     return () => {
-      cancelAnimationFrame(frame)
+      scroller.stop()
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
       stage.style.removeProperty('--cover-p')

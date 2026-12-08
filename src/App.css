@@ -216,51 +216,199 @@
 .cover-portrait {
   margin: 0;
   justify-self: end;
-  width: min(100%, 360px);
+  width: min(100%, 400px);
 }
 
-.portrait-stage {
+.portrait-showcase {
   position: relative;
-  display: grid;
-  place-items: center;
-  min-height: clamp(320px, 52vh, 520px);
-  padding: 0.5rem 0 1rem;
+  width: 100%;
+  min-height: clamp(360px, 54vh, 540px);
+  padding: 1.25rem 0 0.5rem;
 }
 
-.portrait-glow {
+.portrait-glass {
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(340px, 50vh, 500px);
+  padding: clamp(0.75rem, 2vw, 1.15rem);
+  border-radius: clamp(1.35rem, 3vw, 1.85rem);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background:
+    linear-gradient(155deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 42%, rgba(94, 184, 196, 0.08) 100%);
+  backdrop-filter: blur(22px) saturate(1.35);
+  box-shadow:
+    0 30px 70px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -20px 42px rgba(16, 38, 60, 0.18);
+  overflow: hidden;
+}
+
+.portrait-glass-blob {
   position: absolute;
   border-radius: 50%;
-  filter: blur(42px);
-  opacity: 0.55;
+  filter: blur(36px);
+  pointer-events: none;
 }
 
-.portrait-glow-a {
-  width: 72%;
-  aspect-ratio: 1;
-  top: 18%;
-  left: 14%;
-  background: radial-gradient(circle, rgba(94, 184, 196, 0.55), transparent 68%);
-  animation: glow-pulse 9s ease-in-out infinite alternate;
-}
-
-.portrait-glow-b {
+.portrait-glass-blob-a {
   width: 58%;
   aspect-ratio: 1;
-  bottom: 8%;
-  right: 6%;
-  background: radial-gradient(circle, rgba(47, 143, 157, 0.45), transparent 70%);
-  animation: glow-pulse 11s ease-in-out infinite alternate-reverse;
+  top: -12%;
+  right: -8%;
+  background: rgba(126, 201, 210, 0.42);
+}
+
+.portrait-glass-blob-b {
+  width: 46%;
+  aspect-ratio: 1;
+  bottom: -16%;
+  left: -10%;
+  background: rgba(94, 184, 196, 0.28);
+}
+
+.portrait-glass-media {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: end center;
+  min-height: clamp(300px, 46vh, 460px);
+  padding: 0.35rem 0.5rem 0;
 }
 
 .portrait-photo {
-  position: relative;
-  z-index: 1;
   width: 100%;
-  max-height: min(68vh, 520px);
+  max-height: min(62vh, 480px);
   height: auto;
   object-fit: contain;
   object-position: center bottom;
-  filter: drop-shadow(0 28px 48px rgba(0, 0, 0, 0.35));
+  filter: drop-shadow(0 22px 34px rgba(10, 24, 38, 0.45));
+}
+
+.portrait-sparkle {
+  position: absolute;
+  z-index: 2;
+  top: 14%;
+  left: 11%;
+  width: 2.35rem;
+  height: 2.35rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #7ec9d2;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+}
+
+.portrait-sparkle svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.portrait-chip {
+  position: absolute;
+  z-index: 3;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: rgba(248, 252, 255, 0.92);
+  color: var(--navy);
+  box-shadow:
+    0 18px 40px rgba(10, 24, 38, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+}
+
+.portrait-chip-exp {
+  top: -0.35rem;
+  right: -0.35rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  max-width: min(100%, 240px);
+  padding: 0.65rem 0.85rem 0.65rem 0.7rem;
+}
+
+.portrait-chip-icon {
+  flex: 0 0 auto;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 0.72rem;
+  display: grid;
+  place-items: center;
+  color: var(--navy);
+  background: linear-gradient(145deg, #d9eef2, #b5dde6);
+}
+
+.portrait-chip-icon svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.portrait-chip-text {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+.portrait-chip-text strong {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.portrait-chip-stats {
+  left: -0.25rem;
+  bottom: 0.85rem;
+  width: min(72%, 210px);
+  padding: 0.8rem 0.85rem 0.75rem;
+}
+
+.portrait-chip-kicker {
+  margin: 0 0 0.2rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.portrait-chip-metric {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.portrait-mini-chart {
+  display: block;
+  width: 100%;
+  height: 2rem;
+  margin: 0.35rem 0 0.15rem;
+  color: var(--teal);
+}
+
+.portrait-chip-note {
+  margin: 0;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.float-chip-a {
+  animation: float-chip 7s ease-in-out infinite;
+}
+
+.float-chip-b {
+  animation: float-chip 6s ease-in-out infinite reverse;
+}
+
+.float-chip-c {
+  animation: float-chip 8s ease-in-out infinite;
+  animation-delay: -2s;
 }
 
 .portrait-placeholder {
@@ -363,6 +511,16 @@
   to {
     opacity: 0.62;
     transform: scale(1.04);
+  }
+}
+
+@keyframes float-chip {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0);
   }
 }
 
@@ -750,7 +908,18 @@
 
   .cover-portrait {
     justify-self: center;
-    width: min(100%, 300px);
+    width: min(100%, 340px);
+  }
+
+  .portrait-chip-exp {
+    top: 0.35rem;
+    right: 0.35rem;
+  }
+
+  .portrait-chip-stats {
+    left: 0.5rem;
+    bottom: 0.65rem;
+    width: min(78%, 200px);
   }
 
   .slide-frame {

@@ -23,14 +23,17 @@ export function Profile() {
 
         <article className="profile-block">
           <h3>ประสบการณ์การทำงาน</h3>
-          <ul className="timeline">
+          <ol className="timeline">
             {profile.experience.map((item) => (
-              <li key={item.period}>
+              <li
+                key={item.period}
+                className={item.period.includes('ปัจจุบัน') ? 'is-current' : undefined}
+              >
                 <span className="timeline-period">{item.period}</span>
                 <span className="timeline-place">{item.place}</span>
               </li>
             ))}
-          </ul>
+          </ol>
         </article>
 
         <article className="profile-block">
@@ -43,10 +46,25 @@ export function Profile() {
         <article className="profile-block accent">
           <h3>ความสนใจ</h3>
           <p>{profile.interest}</p>
-          <a className="phone-link" href={`tel:${profile.phone}`}>
-            <Icon name="phone" />
-            {profile.phone}
-          </a>
+          <div className="contact-block">
+            <h4>ติดต่อ</h4>
+            <ul className="contact-list">
+              {profile.emails.map((email) => (
+                <li key={email}>
+                  <a className="contact-link" href={`mailto:${email}`}>
+                    <Icon name="mail" />
+                    {email}
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a className="contact-link" href={`tel:${profile.phone}`}>
+                  <Icon name="phone" />
+                  Tel. {profile.phone}
+                </a>
+              </li>
+            </ul>
+          </div>
         </article>
       </div>
     </SlideShell>

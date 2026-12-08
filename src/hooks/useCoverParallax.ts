@@ -1,38 +1,23 @@
 import { useEffect, type RefObject } from 'react'
 import { usePrefersReducedMotion } from './usePrefersReducedMotion'
 
-/** Subtle cover depth: atmosphere and art drift slower than the page. */
-export function useCoverParallax(
-  coverRef: RefObject<HTMLElement | null>,
-  atmosphereRef: RefObject<HTMLElement | null>,
-  artRef: RefObject<HTMLElement | null>,
-) {
+/** Drives --cover-p (0–1) while the hero stage is scrolling, so CSS layers can move at different speeds. */
+export function useCoverParallax(stageRef: RefObject<HTMLElement | null>) {
   const reducedMotion = usePrefersReducedMotion()
 
   useEffect(() => {
-    const cover = coverRef.current
-    const atmosphere = atmosphereRef.current
-    const art = artRef.current
-    if (!cover || reducedMotion) {
-      atmosphere?.style.removeProperty('transform')
-      art?.style.removeProperty('transform')
+    const stage = stageRef.current
+    if (!stage || reducedMotion) {
+      stage?.style.removeProperty('--cover-p')
       return
     }
 
     let frame = 0
 
     const update = () => {
-      const rect = cover.getBoundingClientRect()
-      const height = Math.max(cover.offsetHeight, 1)
-      const scrolled = Math.min(Math.max(-rect.top, 0), height)
-      const ratio = scrolled / height
-
-      if (atmosphere) {
-        atmosphere.style.transform = `translate3d(0, ${(ratio * 36).toFixed(2)}px, 0)`
-      }
-      if (art) {
-        art.style.transform = `translate3d(0, ${(ratio * 22).toFixed(2)}px, 0)`
-      }
+      const distance = Math.max(stage.offsetHeight - window.innerHeight, 1)
+      const ratio = Math.min(1, Math.max(0, -stage.getBoundingClientRect().top / distance))
+      stage.style.setProperty('--cover-p', ratio.toFixed(4))
     }
 
     const onScroll = () => {
@@ -47,8 +32,7 @@ export function useCoverParallax(
       cancelAnimationFrame(frame)
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
-      atmosphere?.style.removeProperty('transform')
-      art?.style.removeProperty('transform')
+      stage.style.removeProperty('--cover-p')
     }
-  }, [coverRef, atmosphereRef, artRef, reducedMotion])
+  }, [stageRef, reducedMotion])
 }

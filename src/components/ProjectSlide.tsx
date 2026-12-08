@@ -1,4 +1,5 @@
 import type { ProjectPage } from '../data/content'
+import { ProjectGallery } from './ProjectGallery'
 import { SlideShell } from './SlideShell'
 
 type ProjectSlideProps = {
@@ -7,6 +8,8 @@ type ProjectSlideProps = {
 }
 
 export function ProjectSlide({ project, featured = false }: ProjectSlideProps) {
+  const shots = project.shots ?? []
+
   return (
     <SlideShell
       id={project.id}
@@ -26,6 +29,10 @@ export function ProjectSlide({ project, featured = false }: ProjectSlideProps) {
         </h2>
         <p className="section-lead">{project.titleTh}</p>
       </header>
+
+      {shots.length > 0 ? (
+        <ProjectGallery title={project.titleTh} shots={shots} featured={featured} />
+      ) : null}
 
       <ol className="flow-track" aria-label="ขั้นตอนของระบบ">
         {project.flow.map((step, index) => (

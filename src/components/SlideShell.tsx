@@ -28,6 +28,7 @@ export function SlideShell({
       aria-labelledby={`${id}-title`}
       data-category={category}
     >
+      <div className="section-parallax" data-parallax="0.16" aria-hidden="true" />
       <div className="section-inner">
         <div className="section-body">{children}</div>
       </div>

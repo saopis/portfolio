@@ -81,7 +81,12 @@ export function SiteNav() {
   useEffect(() => {
     const onScroll = () => {
       const cover = document.getElementById('cover')
-      const threshold = cover ? cover.offsetHeight * 0.72 : 420
+      const travel = cover ? cover.offsetHeight - window.innerHeight : 0
+      const threshold = cover
+        ? travel > 48
+          ? cover.offsetTop + travel * 0.78
+          : cover.offsetHeight * 0.72
+        : 420
       setPinned(window.scrollY > threshold)
     }
     onScroll()

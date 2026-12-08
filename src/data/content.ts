@@ -16,6 +16,13 @@ export type SkillGroup = {
   items: string[]
 }
 
+export type ProjectShot = {
+  src: string
+  alt: string
+  caption: string
+  role?: 'hero' | 'support'
+}
+
 export type ProjectPage = {
   id: string
   page: string
@@ -26,6 +33,7 @@ export type ProjectPage = {
   approach: string
   outcome: string
   flow: string[]
+  shots?: ProjectShot[]
 }
 
 export type InfraPage = {
@@ -46,6 +54,7 @@ export const profile = {
   taglineEn: 'Digital Healthcare Transformation',
   taglineTh: 'จากงานโรงพยาบาลจริง สู่ระบบดิจิทัลที่เชื่อถือได้',
   phone: '0650456798',
+  emails: ['masaopis@gmail.com', 'masaopis@moph.go.th'],
   education: 'ปริญญาตรี สาขาวิทยาการคอมพิวเตอร์ มหาวิทยาลัยราชภัฏนครศรีธรรมราช',
   experience: [
     {
@@ -69,7 +78,7 @@ export const coverPortraitHighlights = {
   },
   systems: {
     title: 'ผลงานระบบสารสนเทศ',
-    value: '6 ระบบ',
+    value: 'มากกว่า +10 ระบบ',
     note: 'พัฒนาและดูแลให้ใช้งานจริง',
   },
 }
@@ -139,6 +148,32 @@ export const projects: ProjectPage[] = [
     approach: 'ออกแบบกระบวนการดิจิทัลตั้งแต่บันทึก จัดเก็บ ไปจนถึงเรียกดูเอกสารในระบบ',
     outcome: 'ลดการใช้เอกสารกระดาษ เพิ่มความรวดเร็วในการค้นหา และสนับสนุนการทำงานของทีมคลินิก',
     flow: ['ปัญหาเอกสาร IPD', 'ออกแบบกระบวนการดิจิทัล', 'จัดเก็บและเรียกดู', 'ลดเอกสาร เพิ่มประสิทธิภาพ'],
+    shots: [
+      {
+        src: '/projects/ipd/dashboard.jpg',
+        alt: 'หน้าแดชบอร์ดระบบ IPD Paperless พร้อมแถบเมนูและสรุป Admit',
+        caption: 'แดชบอร์ดและ Navbar ตามบทบาทงาน',
+        role: 'hero',
+      },
+      {
+        src: '/projects/ipd/assessment.jpg',
+        alt: 'แบบประเมินสภาพผู้ป่วยแรกรับในระบบ IPD Paperless',
+        caption: 'แบบประเมินแรกรับแบบดิจิทัล',
+        role: 'support',
+      },
+      {
+        src: '/projects/ipd/vitals.jpg',
+        alt: 'บันทึกประวัติ สัญญาณชีพ และแผนภาพกายในระบบ IPD Paperless',
+        caption: 'ประวัติผู้ป่วยและแผนภาพกาย',
+        role: 'support',
+      },
+      {
+        src: '/projects/ipd/orders.jpg',
+        alt: 'หน้า Order and Index ของระบบ IPD Paperless แสดงคำสั่งการรักษาและ Progress Note',
+        caption: 'Order & Index และ Progress Note',
+        role: 'support',
+      },
+    ],
   },
   {
     id: 'appointment',
@@ -150,6 +185,26 @@ export const projects: ProjectPage[] = [
     approach: 'พัฒนาระบบจองและจัดการนัด พร้อมเชื่อมโยงกับระบบบริการของโรงพยาบาล',
     outcome: 'ลดภาระประสานงาน และอำนวยความสะดวกให้ผู้รับบริการเข้าถึงการนัดหมายได้ง่ายขึ้น',
     flow: ['จองและจัดการนัด', 'เชื่อมระบบบริการ', 'ลดการประสานงาน', 'สะดวกผู้รับบริการ'],
+    shots: [
+      {
+        src: '/projects/appointment/booking.jpg',
+        alt: 'หน้าจองคิวนัดหมายออนไลน์บนเดสก์ท็อปและมือถือ',
+        caption: 'จองคิวผ่านเว็บ Desktop และ Mobile',
+        role: 'hero',
+      },
+      {
+        src: '/projects/appointment/calendar.jpg',
+        alt: 'ปฏิทินการจองของระบบนัดหมายออนไลน์สำหรับเจ้าหน้าที่',
+        caption: 'ปฏิทินการจองและสถานะคิว',
+        role: 'support',
+      },
+      {
+        src: '/projects/appointment/services.jpg',
+        alt: 'หน้ารายการบริการของระบบนัดหมายออนไลน์',
+        caption: 'จัดการรายการบริการและสีคิว',
+        role: 'support',
+      },
+    ],
   },
   {
     id: 'queue',
@@ -161,17 +216,63 @@ export const projects: ProjectPage[] = [
     approach: 'พัฒนาระบบจัดลำดับคิว แสดงผล และเรียกคิวอย่างเป็นระบบในแต่ละจุดบริการ',
     outcome: 'ลดความสับสน บริหารจุดบริการได้ชัดเจน และช่วยให้การไหลของงานราบรื่นขึ้น',
     flow: ['จัดลำดับคิว', 'แสดงผลและเรียกคิว', 'ลดความสับสน', 'บริหารจุดบริการ'],
+    shots: [
+      {
+        src: '/projects/queue/display.jpg',
+        alt: 'จอแสดงคิวจุดซักประวัติผู้ป่วยนอก ระบบบริหารคิว',
+        caption: 'จอแสดงคิวและสื่อความรู้ที่จุดบริการ',
+        role: 'hero',
+      },
+      {
+        src: '/projects/queue/calling.jpg',
+        alt: 'การแจ้งเตือนเรียกคิวไปยังโต๊ะบริการในระบบบริหารคิว',
+        caption: 'หน้าจอเรียกคิวแบบเรียลไทม์',
+        role: 'support',
+      },
+      {
+        src: '/projects/queue/onsite.jpg',
+        alt: 'การใช้งานระบบบริหารคิวจริงที่งานผู้ป่วยนอกโรงพยาบาลปะนาเระ',
+        caption: 'ติดตั้งและใช้งานจริงในโรงพยาบาล',
+        role: 'support',
+      },
+      {
+        src: '/projects/queue/console.jpg',
+        alt: 'แดชบอร์ดจัดการคิวซักประวัติแบบเรียลไทม์ในระบบบริหารคิว',
+        caption: 'คอนโซลเรียกคิวและติดตามสถานะ',
+        role: 'support',
+      },
+    ],
   },
   {
     id: 'eslip',
     page: '08',
     category: 'SOFTWARE DEVELOPMENT',
     title: 'E-SLIP SYSTEM',
-    titleTh: 'ระบบใบเสร็จอิเล็กทรอนิกส์',
-    problem: 'การพิมพ์และจัดเก็บใบเสร็จกระดาษเพิ่มต้นทุนและภาระในการค้นหาภายหลัง',
-    approach: 'สร้างและจัดเก็บ e-Slip ในระบบ พร้อมตรวจรายการและเรียกดูย้อนหลังได้',
+    titleTh: 'ระบบสลิปเงินเดือนอิเล็กทรอนิกส์',
+    problem: 'การพิมพ์และจัดเก็บสลิปกระดาษเพิ่มต้นทุนและภาระในการค้นหาภายหลัง',
+    approach: 'อัปโหลดข้อมูล สร้างและจัดเก็บ e-Slip ในระบบ พร้อมตรวจรายการและเรียกดูย้อนหลังได้',
     outcome: 'ลดการใช้กระดาษ และรองรับการตรวจสอบรายการอย่างเป็นระบบ',
-    flow: ['สร้างและจัดเก็บ e-Slip', 'ตรวจรายการ', 'ค้นหาและเรียกดู', 'ลดกระดาษ'],
+    flow: ['อัปโหลดและสร้าง e-Slip', 'ตรวจรายการ', 'ค้นหาและเรียกดู', 'ดาวน์โหลด PDF'],
+    shots: [
+      {
+        src: '/projects/eslip/upload.jpg',
+        alt: 'หน้าอัปโหลดไฟล์ Excel เพื่อสร้างสลิปเงินเดือนในระบบ e-Slip',
+        caption: 'อัปโหลด Excel และตรวจสอบข้อมูล',
+        role: 'hero',
+      },
+      {
+        src: '/projects/eslip/list.jpg',
+        alt: 'หน้ารายการสลิปของฉันในระบบ e-Slip',
+        caption: 'รายการสลิปและการค้นหาย้อนหลัง',
+        role: 'support',
+      },
+      {
+        src: '/projects/eslip/detail.jpg',
+        alt: 'หน้ารายละเอียดสลิปเงินเดือนและปุ่มดาวน์โหลด PDF',
+        caption: 'รายละเอียดสลิปและดาวน์โหลด PDF',
+        role: 'support',
+      },
+    ],
   },
   {
     id: 'asset',

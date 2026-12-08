@@ -140,7 +140,11 @@ ol {
   }
 
   .cover-parallax,
-  .cover-parallax-art {
+  .cover-parallax-art,
+  .cover-portrait-track,
+  .cover-scroll-track,
+  .section-parallax,
+  .systems-band-glow {
     transform: none !important;
   }
 }

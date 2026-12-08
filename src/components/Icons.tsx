@@ -6,7 +6,9 @@ type IconProps = {
     | 'shield'
     | 'chevron'
     | 'phone'
+    | 'mail'
     | 'cross'
+    | 'close'
     | 'sparkle'
   className?: string
 }
@@ -68,10 +70,23 @@ export function Icon({ name, className = '' }: IconProps) {
           <path d="M7.2 3.8h2.4l1.2 3.2-1.6 1.1a11.4 11.4 0 0 0 5.7 5.7l1.1-1.6 3.2 1.2v2.4c0 .7-.5 1.3-1.2 1.4A14.8 14.8 0 0 1 3.8 8.4c.1-.7.7-1.2 1.4-1.2Z" />
         </svg>
       )
+    case 'mail':
+      return (
+        <svg {...common}>
+          <rect x="3.5" y="5.5" width="17" height="13" rx="2" />
+          <path d="m4.5 7.5 7.5 5.5 7.5-5.5" />
+        </svg>
+      )
     case 'cross':
       return (
         <svg {...common}>
           <path d="M12 6v12M6 12h12" />
+        </svg>
+      )
+    case 'close':
+      return (
+        <svg {...common}>
+          <path d="m7 7 10 10M17 7 7 17" />
         </svg>
       )
     case 'sparkle':

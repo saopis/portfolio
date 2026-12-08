@@ -1,4 +1,5 @@
 import { profile } from '../data/content'
+import { CoverArt } from './CoverArt'
 import { Icon } from './Icons'
 
 export function Cover() {
@@ -6,6 +7,7 @@ export function Cover() {
     <section id="cover" className="cover" aria-labelledby="cover-brand">
       <div className="cover-atmosphere" aria-hidden="true" />
       <div className="cover-grid" aria-hidden="true" />
+      <CoverArt />
 
       <div className="cover-inner">
         <header className="cover-top">
@@ -37,9 +39,12 @@ export function Cover() {
           </div>
 
           <figure className="cover-portrait reveal-3">
-            <div className="portrait-frame">
+            <div className="portrait-stage">
+              <div className="portrait-glow portrait-glow-a" aria-hidden="true" />
+              <div className="portrait-glow portrait-glow-b" aria-hidden="true" />
               <img
-                src="/portrait.jpg"
+                className="portrait-photo"
+                src="/portrait.png"
                 alt={`รูปถ่ายทางการ ${profile.nameTh}`}
                 width={682}
                 height={1024}

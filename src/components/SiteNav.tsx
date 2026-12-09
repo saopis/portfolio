@@ -24,6 +24,7 @@ const SCROLL_SECTIONS: { id: string; navId: (typeof NAV_ITEMS)[number]['id'] }[]
   { id: 'asset', navId: 'ipd' },
   { id: 'inventory', navId: 'ipd' },
   { id: 'maintenance', navId: 'ipd' },
+  { id: 'website', navId: 'ipd' },
 ]
 
 const ACTIVE_LINE_RATIO = 0.28

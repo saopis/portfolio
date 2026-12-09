@@ -137,7 +137,8 @@ ol {
   .skill-group,
   .flow-track li,
   .project-narrative > div,
-  .infra-points article {
+  .infra-hero-card,
+  .infra-point-card {
     opacity: 1 !important;
     transform: none !important;
   }

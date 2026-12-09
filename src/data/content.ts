@@ -36,6 +36,8 @@ export type ProjectPage = {
   shots?: ProjectShot[]
 }
 
+export type InfraIcon = 'network' | 'shield' | 'database'
+
 export type InfraPage = {
   id: string
   page: string
@@ -43,6 +45,8 @@ export type InfraPage = {
   title: string
   titleTh: string
   summary: string
+  stack: string[]
+  icon: InfraIcon
   points: { label: string; detail: string }[]
 }
 
@@ -405,6 +409,52 @@ export const projects: ProjectPage[] = [
       },
     ],
   },
+  {
+    id: 'website',
+    page: '15',
+    category: 'SOFTWARE DEVELOPMENT',
+    title: 'PANARE HOSPITAL WEBSITE',
+    titleTh: 'เว็บไซต์โรงพยาบาลปะนาเระ',
+    problem:
+      'ช่องทางสื่อสารกับประชาชนและข้อมูลบริการกระจัดกระจาย ทำให้ประชาชนติดตามข่าวสารและบริการของโรงพยาบาลได้ยาก',
+    approach:
+      'พัฒนาเว็บไซต์หลักที่รวมข่าวสาร กิจกรรม เนื้อหาเกี่ยวกับโรงพยาบาล และลิงก์บริการออนไลน์บนโดเมนกระทรวงสาธารณสุข',
+    outcome:
+      'ประชาชนเข้าถึงข้อมูลโรงพยาบาลและบริการได้จากจุดเดียว สนับสนุนการสื่อสารและความโปร่งใสของหน่วยบริการ',
+    flow: ['หน้าหลักและข่าว', 'กิจกรรม', 'เกี่ยวกับโรงพยาบาล', 'ลิงก์บริการออนไลน์'],
+    shots: [
+      {
+        src: '/projects/website/home.jpg',
+        alt: 'หน้าหลักเว็บไซต์โรงพยาบาลปะนาเระ แสดงแบนเนอร์ข่าว ลิงก์บริการ และเมนูนำทาง',
+        caption: 'หน้าหลักและบริการออนไลน์',
+        role: 'hero',
+      },
+      {
+        src: '/projects/website/activities.jpg',
+        alt: 'หน้ากิจกรรมของโรงพยาบาลปะนาเระ แสดงรายการกิจกรรมและภาพประกอบ',
+        caption: 'กิจกรรมและภาพกิจกรรม',
+        role: 'support',
+      },
+      {
+        src: '/projects/website/news.jpg',
+        alt: 'หน้าข่าวสารและประชาสัมพันธ์ของโรงพยาบาลปะนาเระ',
+        caption: 'ข่าวสารและประชาสัมพันธ์',
+        role: 'support',
+      },
+      {
+        src: '/projects/website/vision.jpg',
+        alt: 'หน้าวิสัยทัศน์และพันธกิจโรงพยาบาลปะนาเระ พร้อมค่านิยม MOPH',
+        caption: 'วิสัยทัศน์และพันธกิจ',
+        role: 'support',
+      },
+      {
+        src: '/projects/website/history.jpg',
+        alt: 'หน้าประวัติโรงพยาบาลปะนาเระ พร้อมภาพอาคารและเนื้อหาประวัติ',
+        caption: 'ประวัติโรงพยาบาล',
+        role: 'support',
+      },
+    ],
+  },
 ]
 
 export const infraPages: InfraPage[] = [
@@ -415,7 +465,9 @@ export const infraPages: InfraPage[] = [
     title: 'SERVER & VIRTUALIZATION',
     titleTh: 'เซิร์ฟเวอร์และการจำลองเสมือน',
     summary:
-      'บริหารทรัพยากรเซิร์ฟเวอร์ผ่าน Proxmox VE เพื่อแยกบริการเป็น Virtual Machines และจัดสรร CPU / RAM / Storage ให้เหมาะสมกับภาระงาน',
+      'บริหารทรัพยากรเซิร์ฟเวอร์ผ่าน Proxmox VE แยกบริการเป็น VM และจัดสรรทรัพยากรให้พร้อมรองรับระบบโรงพยาบาล',
+    stack: ['Proxmox VE', 'Virtual Machines', 'Resource Planning'],
+    icon: 'network',
     points: [
       {
         label: 'Hypervisor',
@@ -438,7 +490,9 @@ export const infraPages: InfraPage[] = [
     title: 'BACKUP & NETWORK SECURITY',
     titleTh: 'สำรองข้อมูลและความปลอดภัยเครือข่าย',
     summary:
-      'วางแนวทางสำรองข้อมูลอัตโนมัติไปยัง NAS และควบคุมการเชื่อมต่อเครือข่ายผ่าน Sophos Firewall เพื่อลดความเสี่ยงและรักษาความต่อเนื่องของบริการ',
+      'สำรองข้อมูลอัตโนมัติไปยัง NAS และควบคุมเครือข่ายด้วย Firewall เพื่อลดความเสี่ยงและรักษาความต่อเนื่องของบริการ',
+    stack: ['NAS Backup', 'Sophos Firewall', 'Auto Recovery'],
+    icon: 'shield',
     points: [
       {
         label: 'Auto Backup',
@@ -461,7 +515,9 @@ export const infraPages: InfraPage[] = [
     title: 'DATABASE & DATA ANALYTICS',
     titleTh: 'ฐานข้อมูลและการวิเคราะห์ข้อมูล',
     summary:
-      'ใช้ SQL เชื่อมข้อมูลหลายตาราง ตรวจสอบความถูกต้อง และจัดทำรายงานเพื่อสนับสนุนการตัดสินใจของผู้บริหารและทีมปฏิบัติการ',
+      'ใช้ SQL เชื่อมข้อมูลหลายตาราง ตรวจสอบความถูกต้อง และจัดทำรายงานสนับสนุนการตัดสินใจของผู้บริหารและทีมปฏิบัติการ',
+    stack: ['SQL & Joins', 'Data Validation', 'Reporting'],
+    icon: 'database',
     points: [
       {
         label: 'SQL & Joins',

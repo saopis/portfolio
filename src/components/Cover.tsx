@@ -42,7 +42,7 @@ export function Cover() {
                 <a className="btn-primary" href="#profile">
                   เริ่มนำเสนอ
                 </a>
-                <a className="btn-ghost" href="#ipd">
+                <a className="btn-ghost" href="#server">
                   เลื่อนดูผลงาน
                 </a>
               </div>

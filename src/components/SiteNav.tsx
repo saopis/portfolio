@@ -5,9 +5,28 @@ const NAV_ITEMS = [
   { id: 'profile', label: 'โปรไฟล์' },
   { id: 'competencies', label: 'สมรรถนะ' },
   { id: 'skills', label: 'ทักษะ' },
-  { id: 'ipd', label: 'ระบบงาน' },
   { id: 'server', label: 'โครงสร้างพื้นฐาน' },
+  { id: 'ipd', label: 'ระบบงาน' },
 ] as const
+
+/** Document order; each maps to the nav item that should highlight. */
+const SCROLL_SECTIONS: { id: string; navId: (typeof NAV_ITEMS)[number]['id'] }[] = [
+  { id: 'profile', navId: 'profile' },
+  { id: 'competencies', navId: 'competencies' },
+  { id: 'skills', navId: 'skills' },
+  { id: 'server', navId: 'server' },
+  { id: 'backup', navId: 'server' },
+  { id: 'analytics', navId: 'server' },
+  { id: 'ipd', navId: 'ipd' },
+  { id: 'appointment', navId: 'ipd' },
+  { id: 'queue', navId: 'ipd' },
+  { id: 'eslip', navId: 'ipd' },
+  { id: 'asset', navId: 'ipd' },
+  { id: 'inventory', navId: 'ipd' },
+  { id: 'maintenance', navId: 'ipd' },
+]
+
+const ACTIVE_LINE_RATIO = 0.28
 
 export function SiteNav() {
   const [activeId, setActiveId] = useState<string>('profile')
@@ -15,71 +34,7 @@ export function SiteNav() {
   const reducedMotion = usePrefersReducedMotion()
 
   useEffect(() => {
-    const nodes = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(
-      (node): node is HTMLElement => Boolean(node),
-    )
-    if (!nodes.length) return
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
-        if (visible[0]?.target.id) {
-          setActiveId(visible[0].target.id)
-        }
-      },
-      {
-        rootMargin: '-28% 0px -55% 0px',
-        threshold: [0.08, 0.2, 0.4],
-      },
-    )
-
-    for (const node of nodes) observer.observe(node)
-
-    // Also watch later project/infra sections so nav stays on the right group.
-    const extraIds = [
-      'appointment',
-      'queue',
-      'eslip',
-      'asset',
-      'maintenance',
-      'backup',
-      'analytics',
-    ]
-    const extras = extraIds
-      .map((id) => document.getElementById(id))
-      .filter((node): node is HTMLElement => Boolean(node))
-
-    const groupObserver = new IntersectionObserver(
-      (entries) => {
-        const hit = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
-        if (!hit) return
-        const id = hit.target.id
-        if (['appointment', 'queue', 'eslip', 'asset', 'maintenance'].includes(id)) {
-          setActiveId('ipd')
-        } else if (['backup', 'analytics'].includes(id)) {
-          setActiveId('server')
-        }
-      },
-      {
-        rootMargin: '-28% 0px -55% 0px',
-        threshold: [0.12, 0.3],
-      },
-    )
-
-    for (const node of extras) groupObserver.observe(node)
-
-    return () => {
-      observer.disconnect()
-      groupObserver.disconnect()
-    }
-  }, [])
-
-  useEffect(() => {
-    const onScroll = () => {
+    const update = () => {
       const cover = document.getElementById('cover')
       const travel = cover ? cover.offsetHeight - window.innerHeight : 0
       const threshold = cover
@@ -88,10 +43,28 @@ export function SiteNav() {
           : cover.offsetHeight * 0.72
         : 420
       setPinned(window.scrollY > threshold)
+
+      const activationLine = window.innerHeight * ACTIVE_LINE_RATIO
+      let nextNav: (typeof NAV_ITEMS)[number]['id'] = 'profile'
+
+      for (const { id, navId } of SCROLL_SECTIONS) {
+        const node = document.getElementById(id)
+        if (!node) continue
+        if (node.getBoundingClientRect().top <= activationLine) {
+          nextNav = navId
+        }
+      }
+
+      setActiveId((prev) => (prev === nextNav ? prev : nextNav))
     }
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
   }, [])
 
   return (

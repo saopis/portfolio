@@ -140,7 +140,7 @@ export const skillGroups: SkillGroup[] = [
 export const projects: ProjectPage[] = [
   {
     id: 'ipd',
-    page: '05',
+    page: '08',
     category: 'SOFTWARE DEVELOPMENT',
     title: 'IPD PAPERLESS SYSTEM',
     titleTh: 'ระบบเอกสารผู้ป่วยในแบบไร้กระดาษ',
@@ -177,7 +177,7 @@ export const projects: ProjectPage[] = [
   },
   {
     id: 'appointment',
-    page: '06',
+    page: '09',
     category: 'SOFTWARE DEVELOPMENT',
     title: 'ONLINE APPOINTMENT SYSTEM',
     titleTh: 'ระบบนัดหมายออนไลน์',
@@ -208,7 +208,7 @@ export const projects: ProjectPage[] = [
   },
   {
     id: 'queue',
-    page: '07',
+    page: '10',
     category: 'SOFTWARE DEVELOPMENT',
     title: 'QUEUE MANAGEMENT SYSTEM',
     titleTh: 'ระบบบริหารคิว',
@@ -245,7 +245,7 @@ export const projects: ProjectPage[] = [
   },
   {
     id: 'eslip',
-    page: '08',
+    page: '11',
     category: 'SOFTWARE DEVELOPMENT',
     title: 'E-SLIP SYSTEM',
     titleTh: 'ระบบสลิปเงินเดือนอิเล็กทรอนิกส์',
@@ -276,7 +276,7 @@ export const projects: ProjectPage[] = [
   },
   {
     id: 'asset',
-    page: '09',
+    page: '12',
     category: 'SOFTWARE DEVELOPMENT',
     title: 'ASSET MANAGEMENT SYSTEM',
     titleTh: 'ระบบบริหารครุภัณฑ์',
@@ -284,10 +284,81 @@ export const projects: ProjectPage[] = [
     approach: 'จัดทำทะเบียนครุภัณฑ์ ติดตามสถานะ และบันทึกประวัติการใช้งานในระบบ',
     outcome: 'มองเห็นสถานะทรัพย์สินได้ชัดขึ้น และสนับสนุนการบริหารจัดการอย่างต่อเนื่อง',
     flow: ['ทะเบียนครุภัณฑ์', 'ติดตามสถานะ', 'ประวัติการใช้งาน', 'บริหารทรัพย์สิน'],
+    shots: [
+      {
+        src: '/projects/asset/list.jpg',
+        alt: 'หน้ารายการครุภัณฑ์พร้อมสรุปสถานะและตารางค้นหาในระบบบริหารครุภัณฑ์',
+        caption: 'ทะเบียนครุภัณฑ์และสรุปสถานะการใช้งาน',
+        role: 'hero',
+      },
+      {
+        src: '/projects/asset/search.jpg',
+        alt: 'หน้าค้นหาครุภัณฑ์แบบการ์ดแนวนอนพร้อมปุ่มแจ้งซ่อมในระบบบริหารครุภัณฑ์',
+        caption: 'ค้นหาครุภัณฑ์และดำเนินการจากการ์ด',
+        role: 'support',
+      },
+      {
+        src: '/projects/asset/detail.jpg',
+        alt: 'หน้ารายละเอียดครุภัณฑ์แสดงข้อมูลทรัพย์สินและค่าเสื่อมในระบบบริหารครุภัณฑ์',
+        caption: 'รายละเอียดครุภัณฑ์และการแจ้งซ่อม',
+        role: 'support',
+      },
+      {
+        src: '/projects/asset/sets.jpg',
+        alt: 'หน้าจัดการชุดอุปกรณ์แบบการ์ดในระบบบริหารครุภัณฑ์',
+        caption: 'จัดการชุดอุปกรณ์ตามจุดให้บริการ',
+        role: 'support',
+      },
+    ],
+  },
+  {
+    id: 'inventory',
+    page: '13',
+    category: 'SOFTWARE DEVELOPMENT',
+    title: 'INVENTORY MANAGEMENT SYSTEM',
+    titleTh: 'ระบบจัดการคลังวัสดุ',
+    problem:
+      'การรับเข้า เบิกจ่าย และติดตามคงคลังวัสดุกระจายหลายขั้นตอน ทำให้ตรวจสอบยอดและประวัติการเคลื่อนไหวได้ยาก',
+    approach:
+      'รวมทะเบียนวัสดุ ยอดคงเหลือ การรับเข้า เบิกใช้งาน และบันทึกการเคลื่อนไหวไว้ในศูนย์กลางเดียว',
+    outcome: 'มองเห็นสต็อกและประวัติรับ-เบิกได้ชัดเจน สนับสนุนการวางแผนจัดซื้อและควบคุมคลังอย่างต่อเนื่อง',
+    flow: ['ทะเบียนวัสดุ', 'รับเข้าคลัง', 'เบิกใช้งาน', 'ติดตามการเคลื่อนไหว'],
+    shots: [
+      {
+        src: '/projects/inventory/balance.jpg',
+        alt: 'หน้ายอดคงเหลือวัสดุในคลังงานเทคโนโลยีสารสนเทศ พร้อมปุ่มตัดและจัดการสต็อก',
+        caption: 'ยอดคงเหลือและแจ้งเตือนขั้นต่ำ',
+        role: 'hero',
+      },
+      {
+        src: '/projects/inventory/materials.jpg',
+        alt: 'หน้าจัดการวัสดุแสดงรายการ SKU ประเภท และราคามาตรฐานในระบบคลังวัสดุ',
+        caption: 'ทะเบียนวัสดุและ SKU',
+        role: 'support',
+      },
+      {
+        src: '/projects/inventory/receive.jpg',
+        alt: 'ฟอร์มนำเข้าวัสดุพร้อมเลขที่ใบสั่งซื้อและรายการรับเข้าในระบบคลังวัสดุ',
+        caption: 'รับเข้าวัสดุตามใบสั่งซื้อ',
+        role: 'support',
+      },
+      {
+        src: '/projects/inventory/withdraw.jpg',
+        alt: 'ฟอร์มเบิกใช้งานวัสดุพร้อมเลือกรายการและจำนวนเบิกในระบบคลังวัสดุ',
+        caption: 'เบิกใช้งานวัสดุจากคลัง',
+        role: 'support',
+      },
+      {
+        src: '/projects/inventory/movement.jpg',
+        alt: 'หน้าประวัติการเคลื่อนไหววัสดุแสดงรับเข้าและจำนวนที่อนุมัติในระบบคลังวัสดุ',
+        caption: 'ติดตามการเคลื่อนไหวและสถานะอนุมัติ',
+        role: 'support',
+      },
+    ],
   },
   {
     id: 'maintenance',
-    page: '10',
+    page: '14',
     category: 'SOFTWARE DEVELOPMENT',
     title: 'MAINTENANCE MANAGEMENT SYSTEM',
     titleTh: 'ระบบแจ้งซ่อมและบำรุงรักษา',
@@ -295,13 +366,51 @@ export const projects: ProjectPage[] = [
     approach: 'พัฒนาระบบแจ้งซ่อม มอบหมายงาน ติดตามสถานะ และเก็บประวัติการบำรุงรักษา',
     outcome: 'ติดตามงานซ่อมได้ต่อเนื่อง และมีประวัติบำรุงรักษาเพื่อการวางแผนต่อไป',
     flow: ['แจ้งซ่อม', 'มอบหมายงาน', 'ติดตามสถานะ', 'ประวัติบำรุงรักษา'],
+    shots: [
+      {
+        src: '/projects/maintenance/queue.jpg',
+        alt: 'หน้าคิวซ่อมทั้งหมดแสดงรายการแจ้งซ่อมและสถานะงานในระบบแจ้งซ่อมและบำรุงรักษา',
+        caption: 'คิวซ่อมและติดตามสถานะงาน',
+        role: 'hero',
+      },
+      {
+        src: '/projects/maintenance/report.jpg',
+        alt: 'ฟอร์มแจ้งซ่อมครุภัณฑ์พร้อมแนบรูปและมอบหมายช่างในระบบแจ้งซ่อม',
+        caption: 'แจ้งซ่อมและมอบหมายช่าง',
+        role: 'support',
+      },
+      {
+        src: '/projects/maintenance/search.jpg',
+        alt: 'หน้าค้นหาครุภัณฑ์พร้อมปุ่มแจ้งซ่อมจากการ์ดอุปกรณ์',
+        caption: 'ค้นหาครุภัณฑ์และแจ้งซ่อมจากจุดใช้งาน',
+        role: 'support',
+      },
+      {
+        src: '/projects/maintenance/update.jpg',
+        alt: 'ฟอร์มบันทึกข้อมูลการซ่อม SLA และผลการแก้ไขในระบบงานซ่อม',
+        caption: 'บันทึก SLA และผลการซ่อม',
+        role: 'support',
+      },
+      {
+        src: '/projects/maintenance/detail.jpg',
+        alt: 'หน้ารายละเอียดการซ่อมพร้อมผลการซ่อมและค่าใช้จ่าย',
+        caption: 'รายละเอียดงานซ่อมและผลลัพธ์',
+        role: 'support',
+      },
+      {
+        src: '/projects/maintenance/approval.jpg',
+        alt: 'รายงานใบขออนุมัติการซ่อมในรูปแบบ PDF จากระบบแจ้งซ่อม',
+        caption: 'ใบขออนุมัติการซ่อม (PDF)',
+        role: 'support',
+      },
+    ],
   },
 ]
 
 export const infraPages: InfraPage[] = [
   {
     id: 'server',
-    page: '11',
+    page: '05',
     category: 'IT INFRASTRUCTURE',
     title: 'SERVER & VIRTUALIZATION',
     titleTh: 'เซิร์ฟเวอร์และการจำลองเสมือน',
@@ -324,7 +433,7 @@ export const infraPages: InfraPage[] = [
   },
   {
     id: 'backup',
-    page: '12',
+    page: '06',
     category: 'IT INFRASTRUCTURE',
     title: 'BACKUP & NETWORK SECURITY',
     titleTh: 'สำรองข้อมูลและความปลอดภัยเครือข่าย',
@@ -347,7 +456,7 @@ export const infraPages: InfraPage[] = [
   },
   {
     id: 'analytics',
-    page: '13',
+    page: '07',
     category: 'IT INFRASTRUCTURE',
     title: 'DATABASE & DATA ANALYTICS',
     titleTh: 'ฐานข้อมูลและการวิเคราะห์ข้อมูล',

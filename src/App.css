@@ -906,6 +906,52 @@
   max-width: 36rem;
 }
 
+.systems-band-dev {
+  padding: clamp(2.35rem, 5.5vw, 3.15rem) 0 0.85rem;
+  background:
+    linear-gradient(90deg, rgba(47, 143, 157, 0.16) 0%, rgba(94, 184, 196, 0.06) 46%, transparent 76%),
+    linear-gradient(180deg, rgba(232, 244, 246, 0.95) 0%, transparent 90%);
+}
+
+.systems-band-dev .systems-band-glow {
+  width: min(52vw, 420px);
+  top: -70%;
+  background: radial-gradient(circle, rgba(47, 143, 157, 0.32), rgba(47, 143, 157, 0) 70%);
+}
+
+.systems-band-dev .systems-band-inner {
+  gap: 0.55rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid rgba(47, 143, 157, 0.38);
+}
+
+.systems-band-dev .systems-band-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: clamp(1.08rem, 2.6vw, 1.42rem);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--navy);
+}
+
+.systems-band-dev .systems-band-label::before {
+  content: '';
+  flex: 0 0 auto;
+  width: 0.62rem;
+  height: 0.62rem;
+  border-radius: 50%;
+  background: linear-gradient(145deg, var(--teal-soft), var(--teal));
+  box-shadow: 0 0 0 5px rgba(94, 184, 196, 0.2);
+}
+
+.systems-band-dev .systems-band-copy {
+  font-size: clamp(1.02rem, 2vw, 1.14rem);
+  font-weight: 500;
+  color: var(--ink);
+  max-width: 42rem;
+}
+
 /* ——— Profile ——— */
 .profile-layout {
   display: grid;

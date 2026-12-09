@@ -27,16 +27,6 @@ export default function App() {
         <Profile />
         <Competencies />
         <Skills />
-        <div className="systems-band">
-          <div className="systems-band-glow" data-parallax="0.22" aria-hidden="true" />
-          <div className="section-inner systems-band-inner">
-            <p className="systems-band-label">Software Development</p>
-            <p className="systems-band-copy">ระบบงานที่พัฒนาและดูแลให้ใช้งานจริงในโรงพยาบาล</p>
-          </div>
-        </div>
-        {projects.map((project, index) => (
-          <ProjectSlide key={project.id} project={project} featured={index === 0} />
-        ))}
         <div className="systems-band systems-band-infra">
           <div className="systems-band-glow" data-parallax="0.22" aria-hidden="true" />
           <div className="section-inner systems-band-inner">
@@ -46,6 +36,16 @@ export default function App() {
         </div>
         {infraPages.map((page) => (
           <InfraSlide key={page.id} page={page} />
+        ))}
+        <div className="systems-band">
+          <div className="systems-band-glow" data-parallax="0.22" aria-hidden="true" />
+          <div className="section-inner systems-band-inner">
+            <p className="systems-band-label">Software Development</p>
+            <p className="systems-band-copy">ระบบงานที่พัฒนาและดูแลให้ใช้งานจริงในโรงพยาบาล</p>
+          </div>
+        </div>
+        {projects.map((project, index) => (
+          <ProjectSlide key={project.id} project={project} featured={index === 0} />
         ))}
       </main>
     </div>

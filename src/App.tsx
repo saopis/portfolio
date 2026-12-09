@@ -37,7 +37,7 @@ export default function App() {
         {infraPages.map((page) => (
           <InfraSlide key={page.id} page={page} />
         ))}
-        <div className="systems-band">
+        <div className="systems-band systems-band-dev">
           <div className="systems-band-glow" data-parallax="0.22" aria-hidden="true" />
           <div className="section-inner systems-band-inner">
             <p className="systems-band-label">Software Development</p>

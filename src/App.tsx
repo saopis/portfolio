@@ -25,22 +25,50 @@ export default function App() {
       <SiteNav />
       <main className="site-main">
         <Profile />
-        <Competencies />
-        <Skills />
-        <div className="systems-band systems-band-infra">
+        <div className="systems-band systems-band-glass systems-band-competencies">
           <div className="systems-band-glow" data-parallax="0.22" aria-hidden="true" />
-          <div className="section-inner systems-band-inner">
+          <div className="section-inner systems-band-inner systems-band-rich">
+            <p className="systems-band-label">Core Competencies</p>
+            <h2 id="competencies-title" className="systems-band-title">
+              สมรรถนะหลัก
+            </h2>
+            <p className="systems-band-copy">
+              สี่แกนงานที่รองรับการเปลี่ยนผ่านระบบโรงพยาบาลสู่ดิจิทัลอย่างน่าเชื่อถือ
+            </p>
+          </div>
+        </div>
+        <Competencies />
+        <div className="systems-band systems-band-glass systems-band-skills">
+          <div className="systems-band-glow" data-parallax="0.22" aria-hidden="true" />
+          <div className="section-inner systems-band-inner systems-band-rich">
+            <p className="systems-band-label">Technical Skills</p>
+            <h2 id="skills-title" className="systems-band-title">
+              ทักษะทางเทคนิค
+            </h2>
+            <p className="systems-band-copy">
+              เครื่องมือและเทคโนโลยีที่ใช้จริงในการพัฒนาระบบและดูแลโครงสร้างพื้นฐาน
+            </p>
+          </div>
+        </div>
+        <Skills />
+        <div className="systems-band systems-band-glass systems-band-infra">
+          <div className="systems-band-glow" data-parallax="0.22" aria-hidden="true" />
+          <div className="section-inner systems-band-inner systems-band-rich">
             <p className="systems-band-label">IT Infrastructure</p>
-            <p className="systems-band-copy">เซิร์ฟเวอร์ ความปลอดภัย และการใช้ข้อมูลเพื่อสนับสนุนการตัดสินใจ</p>
+            <p className="systems-band-title">โครงสร้างพื้นฐานไอที</p>
+            <p className="systems-band-copy">
+              เซิร์ฟเวอร์ ความปลอดภัย และการใช้ข้อมูลเพื่อสนับสนุนการตัดสินใจ
+            </p>
           </div>
         </div>
         {infraPages.map((page) => (
           <InfraSlide key={page.id} page={page} />
         ))}
-        <div className="systems-band systems-band-dev">
+        <div className="systems-band systems-band-glass systems-band-dev">
           <div className="systems-band-glow" data-parallax="0.22" aria-hidden="true" />
-          <div className="section-inner systems-band-inner">
+          <div className="section-inner systems-band-inner systems-band-rich">
             <p className="systems-band-label">Software Development</p>
+            <p className="systems-band-title">การพัฒนาซอฟต์แวร์</p>
             <p className="systems-band-copy">ระบบงานที่พัฒนาและดูแลให้ใช้งานจริงในโรงพยาบาล</p>
           </div>
         </div>

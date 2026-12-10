@@ -11,10 +11,43 @@ const SHELL = [
   '/portrait.jpg',
 ]
 
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting()),
+function sameOriginFetch(input) {
+  return fetch(input, { credentials: 'include', redirect: 'follow' })
+}
+
+function isUsable(response) {
+  if (!response || !response.ok) return false
+  if (response.redirected) {
+    try {
+      const finalUrl = new URL(response.url)
+      if (finalUrl.origin !== self.location.origin) return false
+    } catch {
+      return false
+    }
+  }
+  const type = response.headers.get('content-type') || ''
+  if (type.includes('text/html') && !String(response.url).includes('/index.html') && new URL(response.url).pathname !== '/') {
+    return false
+  }
+  return true
+}
+
+async function precacheShell() {
+  const cache = await caches.open(CACHE_NAME)
+  await Promise.all(
+    SHELL.map(async (url) => {
+      try {
+        const response = await sameOriginFetch(url)
+        if (isUsable(response)) await cache.put(url, response.clone())
+      } catch {
+        // Auth redirects or offline install should not block activation.
+      }
+    }),
   )
+}
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(precacheShell().then(() => self.skipWaiting()))
 })
 
 self.addEventListener('activate', (event) => {
@@ -27,7 +60,7 @@ self.addEventListener('activate', (event) => {
 })
 
 function canCache(response) {
-  return response && (response.status === 200 || response.type === 'opaque')
+  return isUsable(response) && (response.status === 200 || response.type === 'opaque')
 }
 
 async function putCache(request, response) {
@@ -39,17 +72,19 @@ async function putCache(request, response) {
 async function cacheFirst(request) {
   const cached = await caches.match(request)
   if (cached) return cached
-  const response = await fetch(request)
+  const response = await sameOriginFetch(request)
   await putCache(request, response)
   return response
 }
 
 async function networkFirstNavigation(request) {
   try {
-    const response = await fetch(request)
+    const response = await sameOriginFetch(request)
     await putCache(request, response)
-    const cache = await caches.open(CACHE_NAME)
-    await cache.put('/index.html', response.clone())
+    if (isUsable(response)) {
+      const cache = await caches.open(CACHE_NAME)
+      await cache.put('/index.html', response.clone())
+    }
     return response
   } catch {
     return (
@@ -80,7 +115,12 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     cacheFirst(request).catch(async () => {
       const cached = await caches.match(request)
-      return cached || Response.error()
+      if (cached) return cached
+      try {
+        return await sameOriginFetch(request)
+      } catch {
+        return new Response('', { status: 504, statusText: 'Offline' })
+      }
     }),
   )
 })

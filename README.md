@@ -1,6 +1,6 @@
-# Kapho Hospital Interview Landing
+# Panare Hospital Interview Landing
 
-Interview presentation site for **นักวิชาการคอมพิวเตอร์ โรงพยาบาลกะพ้อ** — นายมะเสาพิส สูแว.
+Interview presentation site for **นักวิชาการคอมพิวเตอร์ โรงพยาบาลปะนาเระ** — นายมะเสาพิส สูแว.
 
 ## Stack
 

@@ -151,8 +151,21 @@
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
   font-family: var(--font-display);
   font-weight: 500;
+  letter-spacing: inherit;
+  cursor: pointer;
+  user-select: none;
+}
+
+.cover-org:disabled {
+  cursor: progress;
 }
 
 .cover-mark {

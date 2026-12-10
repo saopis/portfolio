@@ -1,14 +1,22 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { profile } from '../data/content'
 import { useCoverParallax } from '../hooks/useCoverParallax'
+import { resetServiceWorkerCache } from '../pwa'
 import { CoverArt } from './CoverArt'
 import { Icon } from './Icons'
 import { PortraitShowcase } from './PortraitShowcase'
 
 export function Cover() {
   const stageRef = useRef<HTMLDivElement | null>(null)
+  const [refreshing, setRefreshing] = useState(false)
 
   useCoverParallax(stageRef)
+
+  const refreshCachedApp = () => {
+    if (refreshing) return
+    setRefreshing(true)
+    void resetServiceWorkerCache().catch(() => setRefreshing(false))
+  }
 
   return (
     <div id="cover" ref={stageRef} className="cover-stage">
@@ -21,12 +29,19 @@ export function Cover() {
 
         <div className="cover-inner">
           <header className="cover-top">
-            <div className="cover-org">
+            <button
+              type="button"
+              className="cover-org"
+              onDoubleClick={refreshCachedApp}
+              title="ดับเบิลคลิกเพื่อล้างแคชและโหลดเนื้อหาใหม่"
+              aria-label={`${profile.organization} ดับเบิลคลิกเพื่ออัปเดตแคช`}
+              disabled={refreshing}
+            >
               <span className="cover-mark" aria-hidden="true">
                 <Icon name="cross" />
               </span>
-              <span>{profile.organization}</span>
-            </div>
+              <span>{refreshing ? 'กำลังอัปเดต…' : profile.organization}</span>
+            </button>
             <p className="cover-role-top">{profile.role}</p>
           </header>
 
@@ -39,10 +54,15 @@ export function Cover() {
               </h1>
               <p className="cover-tagline reveal-3">{profile.taglineTh}</p>
               <div className="cover-cta reveal-4">
-                <a className="btn-primary" href="#profile">
-                  เริ่มนำเสนอ
+                <a
+                  className="btn-primary"
+                  href="/resume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  ดาวน์โหลดไฟล์ PDF
                 </a>
-                <a className="btn-ghost" href="#server">
+                <a className="btn-ghost" href="#ipd">
                   เลื่อนดูผลงาน
                 </a>
               </div>

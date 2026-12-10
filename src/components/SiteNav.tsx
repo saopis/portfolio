@@ -75,7 +75,7 @@ export function SiteNav() {
     >
       <div className="site-nav-inner">
         <a className="site-nav-brand" href="#cover">
-          Kapho IT
+          Panare IT
         </a>
         <ul className="site-nav-list">
           {NAV_ITEMS.map((item) => (

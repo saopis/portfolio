@@ -1,4 +1,4 @@
-const CACHE_NAME = 'panare-portfolio-v1'
+const CACHE_NAME = 'panare-portfolio-v2'
 const SHELL = [
   '/',
   '/index.html',
@@ -9,6 +9,7 @@ const SHELL = [
   '/apple-touch-icon.png',
   '/portrait.png',
   '/portrait.jpg',
+  '/resume.pdf',
 ]
 
 function sameOriginFetch(input) {
@@ -77,7 +78,54 @@ async function cacheFirst(request) {
   return response
 }
 
+function isDocumentNavigation(request) {
+  const path = new URL(request.url).pathname
+  return path === '/' || path.endsWith('.html') || !/\.[a-z0-9]+$/i.test(path)
+}
+
+async function rangedResponse(request, response) {
+  const range = request.headers.get('range')
+  if (!range || !response || response.status === 206) return response
+  const match = /bytes=(\d+)-(\d*)/.exec(range)
+  if (!match) return response
+  const buffer = await response.clone().arrayBuffer()
+  const start = Number(match[1])
+  const end = match[2] ? Math.min(Number(match[2]), buffer.byteLength - 1) : buffer.byteLength - 1
+  if (!Number.isFinite(start) || start >= buffer.byteLength || end < start) {
+    return new Response('', {
+      status: 416,
+      headers: { 'Content-Range': `bytes */${buffer.byteLength}` },
+    })
+  }
+  const slice = buffer.slice(start, end + 1)
+  const headers = new Headers(response.headers)
+  headers.set('Content-Range', `bytes ${start}-${end}/${buffer.byteLength}`)
+  headers.set('Content-Length', String(slice.byteLength))
+  headers.set('Accept-Ranges', 'bytes')
+  return new Response(slice, { status: 206, statusText: 'Partial Content', headers })
+}
+
+async function cachedFile(request) {
+  const url = new URL(request.url)
+  const cached = (await caches.match(request)) || (await caches.match(url.pathname))
+  if (cached) return rangedResponse(request, cached)
+  const response = await sameOriginFetch(request)
+  await putCache(url.pathname, response)
+  return rangedResponse(request, response)
+}
+
 async function networkFirstNavigation(request) {
+  if (!isDocumentNavigation(request)) {
+    try {
+      return await cachedFile(request)
+    } catch {
+      const path = new URL(request.url).pathname
+      const cached = (await caches.match(request)) || (await caches.match(path))
+      if (cached) return rangedResponse(request, cached)
+      return new Response('', { status: 504, statusText: 'Offline' })
+    }
+  }
+
   try {
     const response = await sameOriginFetch(request)
     await putCache(request, response)
@@ -109,6 +157,18 @@ self.addEventListener('fetch', (event) => {
 
   if (request.mode === 'navigate') {
     event.respondWith(networkFirstNavigation(request))
+    return
+  }
+
+  if (request.headers.has('range')) {
+    event.respondWith(
+      cachedFile(request).catch(async () => {
+        const path = new URL(request.url).pathname
+        const cached = (await caches.match(request)) || (await caches.match(path))
+        if (cached) return rangedResponse(request, cached)
+        return new Response('', { status: 504, statusText: 'Offline' })
+      }),
+    )
     return
   }
 

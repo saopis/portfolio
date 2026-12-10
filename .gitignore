@@ -13,6 +13,11 @@ dist-ssr
 *.local
 artifacts
 
+# Cloudflare / Wrangler
+.wrangler
+.dev.vars
+.mf
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

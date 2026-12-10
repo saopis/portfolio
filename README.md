@@ -5,7 +5,7 @@ Interview presentation site for **นักวิชาการคอมพิ�
 ## Stack
 
 - Vite + React + TypeScript
-- IBM Plex Sans Thai / Sarabun (Google Fonts)
+- IBM Plex Sans Thai / Sarabun (self-hosted for offline use)
 
 ## Run locally
 

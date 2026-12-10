@@ -1,4 +1,4 @@
-const CACHE_NAME = 'panare-portfolio-v2'
+const CACHE_NAME = 'panare-portfolio-v3'
 const SHELL = [
   '/',
   '/index.html',
@@ -10,6 +10,27 @@ const SHELL = [
   '/portrait.png',
   '/portrait.jpg',
   '/resume.pdf',
+  '/fonts/ibm-plex-sans-thai-400-thai.woff2',
+  '/fonts/ibm-plex-sans-thai-400-latin.woff2',
+  '/fonts/ibm-plex-sans-thai-400-latin-ext.woff2',
+  '/fonts/ibm-plex-sans-thai-500-thai.woff2',
+  '/fonts/ibm-plex-sans-thai-500-latin.woff2',
+  '/fonts/ibm-plex-sans-thai-500-latin-ext.woff2',
+  '/fonts/ibm-plex-sans-thai-600-thai.woff2',
+  '/fonts/ibm-plex-sans-thai-600-latin.woff2',
+  '/fonts/ibm-plex-sans-thai-600-latin-ext.woff2',
+  '/fonts/ibm-plex-sans-thai-700-thai.woff2',
+  '/fonts/ibm-plex-sans-thai-700-latin.woff2',
+  '/fonts/ibm-plex-sans-thai-700-latin-ext.woff2',
+  '/fonts/sarabun-400-thai.woff2',
+  '/fonts/sarabun-400-latin.woff2',
+  '/fonts/sarabun-400-latin-ext.woff2',
+  '/fonts/sarabun-500-thai.woff2',
+  '/fonts/sarabun-500-latin.woff2',
+  '/fonts/sarabun-500-latin-ext.woff2',
+  '/fonts/sarabun-600-thai.woff2',
+  '/fonts/sarabun-600-latin.woff2',
+  '/fonts/sarabun-600-latin-ext.woff2',
 ]
 
 function sameOriginFetch(input) {
@@ -150,10 +171,8 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url)
   const sameOrigin = url.origin === self.location.origin
-  const isFont =
-    url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com'
 
-  if (!sameOrigin && !isFont) return
+  if (!sameOrigin) return
 
   if (request.mode === 'navigate') {
     event.respondWith(networkFirstNavigation(request))

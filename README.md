@@ -1,6 +1,6 @@
 # Panare Hospital Interview Landing
 
-Interview presentation site for **นักวิชาการคอมพิวเตอร์ โรงพยาบาลบันนังสตา** — นายมะเสาพิส สูแว.
+Interview presentation site for **นักวิชาการคอมพิวเตอร์ โรงพยาบาลปะนาเระ** — นายมะเสาพิส สูแว.
 
 ## Stack
 

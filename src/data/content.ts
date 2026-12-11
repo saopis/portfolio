@@ -54,7 +54,7 @@ export const profile = {
   nameTh: 'นายมะเสาพิส สูแว',
   nameEn: 'Mr. Masaopis Soowae',
   role: 'นักวิชาการคอมพิวเตอร์',
-  organization: 'โรงพยาบาลปะนาเระ',
+  organization: 'โรงพยาบาลบันนังสตา',
   taglineEn: 'Digital Health & Information Technology',
   taglineTh: 'จากงานโรงพยาบาลจริง สู่ระบบดิจิทัลที่เชื่อถือได้',
   phone: '0650456798',
@@ -67,7 +67,7 @@ export const profile = {
     },
     {
       period: 'พ.ศ. 2566–ปัจจุบัน',
-      place: 'โรงพยาบาลปะนาเระ',
+      place: 'โรงพยาบาลบันนังสตา',
     },
   ],
   duties:
